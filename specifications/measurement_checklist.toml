@@ -1,0 +1,146 @@
+# Sentinel Modular PoE Weather Station — Physical Measurement Checklist
+# Purpose: Track every dimension marked "requires_physical_inspection" or "estimated"
+# in specifications/components.toml that cannot be fully verified from published datasheets.
+# Measure with calibrated digital calipers (+/- 0.05 mm) upon receiving hardware BEFORE
+# cutting the ABS mounting plate, drilling the Pelican 1050, or ordering final brackets.
+
+[metadata]
+revision = "0.1.0"
+status = "pending_hardware_receipt"
+required_tools = [
+  "Digital vernier calipers (0-150 mm, +/- 0.02 mm resolution)",
+  "Steel metric ruler / tape measure (0-500 mm)",
+  "Radius gauge set (R2 to R20 mm)",
+  "Thread pitch gauge (metric M3-M16 & imperial 1/4-20)",
+  "Digital kitchen/bench scale (0-2000 g)",
+]
+
+[[checks]]
+id = "MEAS-001"
+component = "enclosure_pelican_1050"
+feature = "Bottom short wall polycarbonate thickness (flat region)"
+preliminary_value_mm = 2.8
+tolerance_mm = 0.2
+critical_for = "Weipu SP1312 max panel thickness (3.5 mm) and Lapp M16 thread engagement (8.0 mm)"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-002"
+component = "enclosure_pelican_1050"
+feature = "Rear base wall thickness and exterior molded rib spacing/height"
+preliminary_value_mm = 2.8
+tolerance_mm = 0.2
+critical_for = "Rear mast saddle plate standoff, EPDM sealing washer flat seating, and M5 bolt length"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-003"
+component = "enclosure_pelican_1050"
+feature = "Removable TPE rubber liner floor & side-wall thickness"
+preliminary_value_mm = 2.5
+tolerance_mm = 0.3
+critical_for = "Net usable interior dimensions and rubber liner relief cutout diameter"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-004"
+component = "enclosure_pelican_1050"
+feature = "Interior base usable length & width (with liner installed) and interior corner radius"
+preliminary_value_mm = "160.3 x 93.5, R10.0"
+tolerance_mm = 0.5
+critical_for = "Exact outer profile & corner radius of fabricated Black ABS mounting plate"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-005"
+component = "enclosure_pelican_1050"
+feature = "Bottom short wall exterior flat width & height (between corner fillets and top lid seam)"
+preliminary_value_mm = "90.0 x 38.0"
+tolerance_mm = 0.5
+critical_for = "Drilling template for 1x M16 Ethernet gland + 3x Weipu SP13 connectors without seal interference"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-006"
+component = "enclosure_pelican_1050"
+feature = "Integrated purge valve position and interior protrusion"
+preliminary_value_mm = "Centered under latch"
+tolerance_mm = 1.0
+critical_for = "Ensuring mounting plate and internal wiring never obstruct the purge valve membrane"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-007"
+component = "controller_esp32_poe_iso"
+feature = "Exact hardware revision, PCB length x width, EXT1/EXT2 row spacing, and max Z height over RJ45/UEXT"
+preliminary_value_mm = "98.0 x 28.0 x 19.0"
+tolerance_mm = 0.2
+critical_for = "Carrier PCB socket footprint, vertical enclosure clearance, and lid closure clearance"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-008"
+component = "controller_esp32_poe_iso"
+feature = "RJ45 jack face overhang relative to PCB edge + inserted shielded RJ45 plug length"
+preliminary_value_mm = "35.0 total protrusion"
+tolerance_mm = 1.0
+critical_for = "Portrait internal cable length between M16 gland locknut and RJ45 jack"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-009"
+component = "sensor_rain_rg15"
+feature = "Housing exact envelope, optical lens dome radius, mounting arm thickness, and bottom gland boss position"
+preliminary_value_mm = "121.0 x 71.0 x 56.0, lens dia 65.0"
+tolerance_mm = 0.5
+critical_for = "RG-15 aluminum mast bracket fit, M6 bolt length, and cable drip-loop exit"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-010"
+component = "sensor_wind_davis_6410"
+feature = "Anemometer cup rotor swept diameter, vane tail length, arm cross-section, and mast clamp U-bolt spacing"
+preliminary_value_mm = "381 x 457, cup sweep ~165"
+tolerance_mm = 2.0
+critical_for = "Rotational clearance from mast, rain gauge, and building wall; mast top vertical spacing"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-011"
+component = "radiation_shield_davis_7714"
+feature = "Outer plate diameter, total stack height, internal chamber usable geometry, and mounting bracket offset from mast centerline"
+preliminary_value_mm = "OD ~203, H ~330, inner 63.5 x 107.9"
+tolerance_mm = 1.0
+critical_for = "Internal sensor bracket design (BME280/SHT45+BMP390) and mast vertical clearance above/below enclosure"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-012"
+component = "mast_jpipe"
+feature = "Exact tube OD, wall thickness, bend radius, horizontal standoff, vertical height, and wall base plate bolt pattern"
+preliminary_value_mm = "OD 31.75 (or 38.1), standoff 290, height 915"
+tolerance_mm = 1.0
+critical_for = "U-bolt sizing for all mast-mounted brackets and wall mounting template"
+measured_value_mm = ""
+verified = false
+
+[[checks]]
+id = "MEAS-013"
+component = "surge_protector_eth_sp_g2"
+feature = "Mounting slot dimensions, M5 ground boss coordinates, and RJ45 plug insertion clearance below unit"
+preliminary_value_mm = "91.0 x 61.0 x 32.5"
+tolerance_mm = 0.5
+critical_for = "External mast or wall mounting placement and Cat6 cable bend radius into Pelican M16 gland"
+measured_value_mm = ""
+verified = false

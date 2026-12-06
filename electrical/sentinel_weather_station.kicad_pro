@@ -1,0 +1,23 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.15
+      }
+    }
+  },
+  "meta": {
+    "filename": "sentinel_weather_station.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "drawing": {
+      "default_line_thickness": 6.0
+    }
+  },
+  "text_variables": {
+    "PROJECT_NAME": "Sentinel Modular PoE Weather Station",
+    "REVISION": "1.0",
+    "CONTROLLER": "Olimex ESP32-POE-ISO-IND Rev. O"
+  }
+}

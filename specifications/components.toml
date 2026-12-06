@@ -1,0 +1,916 @@
+# Sentinel Modular PoE Weather Station — Component Registry (Phase 1)
+# All dimensions in millimeters (mm), prices in approximate USD (2026 retail reference).
+# Verification status values: "verified" | "derived" | "estimated" | "requires_physical_inspection"
+# Never invent precision: dimensions requiring caliper measurement on received parts are explicitly flagged.
+
+[metadata]
+schema_version = "1.0"
+last_updated = "2026-12-06"
+currency = "USD"
+notes = "Baseline preliminary hardware plus justified upgrades and required mechanical/electrical support components."
+
+# ==============================================================================
+# 1. ENCLOSURE & INTERNAL STRUCTURE
+# ==============================================================================
+
+[components.enclosure_pelican_1050]
+category = "enclosure"
+part_class = "purchased"
+role = "Primary weatherproof electronics enclosure (portrait orientation: hinge left, latch right, cable entries bottom)"
+manufacturer = "Pelican Products, Inc."
+model = "1050 Micro Case (Clear lid/body, Black liner)"
+revision = "Current production"
+mpn = "1050-025-100"
+quantity = 1
+approx_price_usd = 32.95
+purchase_links = [
+  "https://www.pelican.com/us/en/product/cases/micro/1050",
+  "https://www.bhphotovideo.com/c/product/678379-REG/Pelican_1050_025_100_1050_Micro_Case_Clear.html",
+]
+documentation_urls = [
+  "https://www.pelican.com/us/en/product/cases/micro/1050",
+]
+material = "Body/Lid: Polycarbonate (PC); Liner/O-ring: Thermoplastic Rubber (TPE); Latch: Xylex; Pins: Stainless Steel; Purge Vent: Polyester Spun-Bond ePTFE Oleophobic"
+geometry_source = "Reconstructed parametrically from Pelican published interior/exterior specs; OEM STEP requestable via Pelican OEM portal / TraceParts"
+verification_status = "requires_physical_inspection"
+
+[components.enclosure_pelican_1050.dimensions_mm]
+exterior_length = { value = 202.9, status = "verified", source = "Pelican official spec (7.99 in)" }
+exterior_width = { value = 128.5, status = "verified", source = "Pelican official spec (5.06 in)" }
+exterior_depth = { value = 79.2, status = "verified", source = "Pelican official spec (3.12 in)" }
+interior_length = { value = 160.3, status = "verified", source = "Pelican official spec (6.31 in)" }
+interior_width = { value = 93.5, status = "verified", source = "Pelican official spec (3.68 in)" }
+interior_depth_total = { value = 69.9, status = "verified", source = "Pelican official spec (2.75 in)" }
+interior_lid_depth = { value = 17.5, status = "verified", source = "Pelican official spec (0.69 in)" }
+interior_base_depth = { value = 49.3, status = "verified", source = "Pelican official spec (1.94 in)" }
+wall_thickness_pc = { value = 2.8, status = "requires_physical_inspection", note = "Reported 2.5-3.0 mm; measure flat bottom & rear walls with calipers" }
+liner_floor_thickness = { value = 2.5, status = "requires_physical_inspection", note = "Reported 2.0-3.0 mm removable TPE liner; top perimeter forms lid O-ring seal" }
+corner_fillet_radius_interior = { value = 10.0, status = "requires_physical_inspection", note = "Must measure to finalize ABS mounting plate corner chamfers/radii" }
+mass_g = { value = 370.0, status = "verified", source = "Pelican spec empty 0.81 lbs" }
+
+[components.enclosure_pelican_1050.mounting_holes]
+factory_holes = "None (unmodified IP67 case; carabiner loop molded near latch)"
+custom_bottom_penetrations = "1x 16.3 mm (M16 Ethernet gland) + 3x 13.2 mm (Weipu SP13 sensor connectors); rubber liner relieved around inner nuts so locknuts clamp bare polycarbonate"
+custom_rear_penetrations = "Option A (Recommended): 4x 5.3 mm holes with EPDM bonded stainless sealing washers for mast bracket + internal mounting plate retention. Option B: Zero rear holes using adhesive-bonded bosses + external clamp cradle"
+
+[components.enclosure_pelican_1050.connectors]
+integrated_purge_valve = "Front long wall (under latch): factory oleophobic ePTFE automatic pressure equalization valve"
+
+[components.enclosure_pelican_1050.electrical]
+isolation_notes = "Non-conductive polycarbonate shell; does not provide RF shielding or electrical bonding"
+
+[components.enclosure_pelican_1050.environmental]
+temp_min_c = -24.0  # -10 degF official Pelican rating — CAUTION: marginal for extreme PA cold snaps below -24C
+temp_max_c = 92.0   # +199 degF official Pelican rating
+factory_rating = "IP67 (unmodified only — NOT claimed after drilling penetrations without testing)"
+uv_notes = "Clear polycarbonate yellows and loses impact toughness under multi-year direct UV; orient away from direct south/west sun where practical"
+
+# ------------------------------------------------------------------------------
+
+[components.mounting_plate_abs]
+category = "fabricated_part"
+part_class = "fabricated"
+role = "Internal rigid electronics mounting plate inside Pelican 1050"
+manufacturer = "Custom fabricated from commercial black ABS sheet (e.g., McMaster-Carr)"
+model = "1/8 in (3.175 mm) Matte/Textured Black ABS Sheet"
+revision = "Rev A (preliminary)"
+mpn = "8586K161 (McMaster-Carr 12x12 in 1/8 in black ABS raw stock)"
+quantity = 1
+approx_price_usd = 12.50
+purchase_links = [
+  "https://www.mcmaster.com/8586K161/",
+]
+documentation_urls = [
+  "https://www.mcmaster.com/8586K161/",
+]
+material = "Black ABS (Acrylonitrile Butadiene Styrene), opaque matte finish for visual contrast behind clear Pelican lid"
+geometry_source = "Parametric CAD part in cad/parts/mounting_plate.py"
+verification_status = "derived"
+
+[components.mounting_plate_abs.dimensions_mm]
+length = { value = 148.0, status = "derived", note = "160.3 mm interior - 12.3 mm clearance for liner & corner radii; finalize after Pelican inspection" }
+width = { value = 84.0, status = "derived", note = "93.5 mm interior - 9.5 mm clearance for liner & walls" }
+thickness = { value = 3.175, status = "verified", source = "Nominal 1/8 in stock sheet" }
+corner_radius = { value = 12.0, status = "estimated", note = "Match Pelican 1050 interior liner corner radius + 2 mm clearance" }
+
+[components.mounting_plate_abs.mounting_holes]
+plate_retention_holes = "4x M4 or M5 clearance holes on 126.0 x 64.0 mm rectangular pattern (preliminary, aligned with rear mast saddle or bondable bosses)"
+carrier_pcb_standoff_holes = "4x M3 clearance holes (3.2 mm) matching carrier PCB mounting pattern"
+
+[components.mounting_plate_abs.environmental]
+temp_min_c = -20.0  # Standard ABS becomes more brittle below -20C; indoor-protected inside enclosure under zero structural wind load
+temp_max_c = 80.0
+notes = "Alternative for extra cold-weather impact toughness & higher HDT: black polycarbonate or FR-4 / G10 phenolic sheet (McMaster 85345K14)"
+
+# ------------------------------------------------------------------------------
+
+[components.bondable_bosses_option_b]
+category = "mounting_hardware"
+part_class = "purchased"
+role = "Optional adhesive-bonded stainless threaded standoffs (if zero rear-wall holes are chosen over sealed pass-through bolts)"
+manufacturer = "Click Bond / McMaster-Carr"
+model = "Adhesive-Mount Stainless Steel Threaded Standoff, M4 x 0.7 (or Click Bond CB3001 series)"
+revision = "Standard"
+mpn = "CB3001CR3-08 (Click Bond M4/equivalent) or McMaster-Carr 95155A-series + 3M Scotch-Weld DP420"
+quantity = 4
+approx_price_usd = 24.00
+purchase_links = [
+  "https://www.clickbond.com/products/studs-standoffs/",
+  "https://www.mcmaster.com/products/adhesive-mount-standoffs/",
+]
+documentation_urls = [
+  "https://www.clickbond.com/products/studs-standoffs/",
+]
+material = "304/316 Stainless Steel baseplate & threaded barrel; 2-part toughened epoxy (3M DP420) compatible with polycarbonate"
+geometry_source = "Reconstructed from catalog dimensions"
+verification_status = "requires_physical_inspection"
+
+[components.bondable_bosses_option_b.dimensions_mm]
+base_diameter = { value = 19.0, status = "estimated" }
+standoff_height = { value = 8.0, status = "estimated" }
+thread = { value = "M4 x 0.7", status = "verified" }
+
+[components.bondable_bosses_option_b.environmental]
+temp_min_c = -40.0
+temp_max_c = 85.0
+notes = "Must bond directly to abraded/IPA-cleaned polycarbonate floor via punched cutouts in the rubber liner — NEVER bond to TPE rubber liner. Avoid cyanoacrylates or aggressive solvents that craze polycarbonate."
+
+# ------------------------------------------------------------------------------
+
+[components.breather_vent_optional]
+category = "enclosure_accessory"
+part_class = "purchased"
+role = "Optional bottom-mounted M12 hydrophobic ePTFE breather vent (redundant to Pelican 1050 factory front purge valve; see DEC-04)"
+manufacturer = "Amphenol LTW"
+model = "M12x1.5 Hydrophobic ePTFE Breather Vent (Black Nylon)"
+revision = "Current"
+mpn = "VENT-PS1NBK-N8001 (pair with M12x1.5 black locknut)"
+quantity = 1
+approx_price_usd = 3.25
+purchase_links = [
+  "https://www.digikey.com/en/products/detail/amphenol-ltw/VENT-PS1NBK-N8001/7606024",
+  "https://www.mouser.com/ProductDetail/Amphenol-LTW/VENT-PS1NBK-N8001",
+]
+documentation_urls = [
+  "https://www.digikey.com/en/products/detail/amphenol-ltw/VENT-PS1NBK-N8001/7606024",
+]
+material = "Black UV-resistant Nylon PA66 body, hydrophobic ePTFE membrane, silicone/EPDM O-ring"
+geometry_source = "Manufacturer STEP available via DigiKey / Amphenol LTW"
+verification_status = "verified"
+
+[components.breather_vent_optional.dimensions_mm]
+thread = { value = "M12 x 1.5", status = "verified" }
+panel_cutout_dia = { value = 12.2, status = "derived" }
+hex_wrench_size = { value = 16.0, status = "verified" }
+thread_length = { value = 10.0, status = "verified" }
+overall_height = { value = 15.8, status = "verified" }
+oring_od = { value = 17.1, status = "verified" }
+
+[components.breather_vent_optional.environmental]
+temp_min_c = -40.0
+temp_max_c = 105.0
+ingress_rating = "IP68 / IP69K"
+airflow = ">1000 ml/min at 7 kPa"
+
+# ==============================================================================
+# 2. CONTROLLER, CARRIER & ELECTRICAL PROTECTION
+# ==============================================================================
+
+[components.controller_esp32_poe_iso]
+category = "controller"
+part_class = "purchased"
+role = "Main PoE microcontroller with 100Base-TX Ethernet and 3000 VDC galvanic isolation"
+manufacturer = "Olimex Ltd."
+model = "ESP32-POE-ISO-IND (Industrial temperature variant, ESP32-WROOM-32E-N4)"
+revision = "Rev. O (verified from official KiCad project in references/olimex-esp32-poe-iso)"
+mpn = "ESP32-POE-ISO-IND"
+quantity = 1
+approx_price_usd = 32.00
+purchase_links = [
+  "https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware",
+  "https://www.digikey.com/en/products/detail/olimex-ltd/ESP32-POE-ISO-IND/16281488",
+  "https://www.mouser.com/ProductDetail/Olimex-Ltd/ESP32-POE-ISO-IND",
+]
+documentation_urls = [
+  "https://github.com/OLIMEX/ESP32-POE-ISO",
+  "references/olimex-esp32-poe-iso/HARDWARE/ESP32-PoE-ISO-Rev.O/ESP32-PoE-ISO_Rev_O.pdf",
+]
+material = "FR-4 PCB, ESP32-WROOM-32E-N4, LAN8710A PHY, TI TPS2378DDAR PoE PD, Mornsun F0505S-2WR2 2W isolated DC-DC, CH340X USB-UART"
+geometry_source = "Official KiCad 7 PCB & 3D STEP packages cloned locally at references/olimex-esp32-poe-iso/HARDWARE/ESP32-PoE-ISO-Rev.O/"
+verification_status = "verified"
+
+[components.controller_esp32_poe_iso.dimensions_mm]
+pcb_length = { value = 98.15, status = "verified", source = "Exact Edge.Cuts from ESP32-PoE-ISO_Rev_O.kicad_pcb (Y: 90.000..188.150)" }
+pcb_width = { value = 28.00, status = "verified", source = "Exact Edge.Cuts from ESP32-PoE-ISO_Rev_O.kicad_pcb (X: 90.150..118.150)" }
+pcb_thickness = { value = 1.60, status = "verified" }
+ext_header_row_spacing = { value = 25.40, status = "verified", source = "EXT1 X=1.29 mm, EXT2 X=26.69 mm -> 25.40 mm (1.000 in) center-to-center" }
+overall_height_with_rj45 = { value = 19.0, status = "derived", note = "Confirm exact Z envelope upon KiCad STEP export from ESP32-PoE-ISO_Rev_O.kicad_pcb" }
+
+[components.controller_esp32_poe_iso.mounting_holes]
+pcb_holes = "3x 2.20 mm NPTH (M2 clearance) verified in Rev. O: MH1=(7.64, 95.42), MH2=(2.56, 27.47), MH3=(25.42, 27.47) mm relative to board top-left; combined with 2x 10-pin 2.54 mm female socket headers on Carrier PCB"
+
+[components.controller_esp32_poe_iso.connectors]
+rj45 = "Bottom short edge at (19.05, 95.29) mm: LPJ4112CNL 10/100 Ethernet + IEEE 802.3af PoE"
+micro_usb = "LEFT LONG EDGE (X=0) at (3.58, 62.65) mm, rot=180: Micro-USB (CH340X) — requires >=35 mm left-side plug clearance inside enclosure!"
+uext = "10-pin (2x5) 2.54 mm boxed header at (13.99, 34.33) mm"
+ext1 = "10-pin (1x10) 2.54 mm header at (1.29, 44.65) mm (+5V, +3V3, GND, ESP_EN, GPIO0, GPIO1, GPIO2, GPIO3, GPIO4, GPIO5)"
+ext2 = "10-pin (1x10) 2.54 mm header at (26.69, 44.65) mm (GPIO39, GPIO36, GPIO35, GPIO34, GPIO33, GPIO32, GPIO16, GPIO15, GPIO14, GPIO13)"
+micro_sd = "1-bit microSD slot at (13.99, 16.68) mm (shares GPIO2, GPIO14, GPIO15 — leave unpopulated)"
+
+[components.controller_esp32_poe_iso.electrical]
+poe_input = "IEEE 802.3af, 37-57 VDC (nominal 48 VDC)"
+galvanic_isolation_vdc = 3000
+isolated_5v_rail_max_ma = 400
+isolated_power_budget_w = 2.0
+regulated_3v3_rail_max_ma = 330
+typical_draw_eth_only_ma = 140  # ~80-110 mA ESP32 (Wi-Fi/BLE off) + ~45-60 mA LAN8710A @ 3.3V
+
+[components.controller_esp32_poe_iso.environmental]
+temp_min_c = -40.0
+temp_max_c = 85.0
+
+# ------------------------------------------------------------------------------
+
+[components.carrier_interface_pcb]
+category = "fabricated_part"
+part_class = "fabricated"
+role = "Sentinel Sensor Interface & Protection Carrier PCB (sockets ESP32-POE-ISO, provides ESD/TVS, PTC fuses, RC reed debounce, ADC filter, LTC4311 I2C conditioning, and pluggable internal screw/JST headers)"
+manufacturer = "Custom 2-layer FR-4 PCB (JLCPCB / OSHPark / PCBWay) designed in KiCad (electrical/)"
+model = "Sentinel-WX-Carrier Rev 1.0"
+revision = "1.0-draft"
+mpn = "CUSTOM-SENTINEL-CARRIER-R1"
+quantity = 1
+approx_price_usd = 18.00  # Including PCB fabrication (~$5 for 5x) + sockets, JST-XH / Phoenix screw terminals, TVS diodes, PTC fuse, passives
+purchase_links = [
+  "https://oshpark.com/",
+  "https://jlcpcb.com/",
+]
+documentation_urls = [
+  "electrical/sentinel_weather_station.kicad_sch",
+]
+material = "1.6 mm FR-4, ENIG or lead-free HASL finish, industrial-temp (-40 to +85C) SMD/THT passives"
+geometry_source = "Exported from KiCad project (Phase 4) and modeled in cad/parts/carrier_pcb.py"
+verification_status = "derived"
+
+[components.carrier_interface_pcb.dimensions_mm]
+length = { value = 112.0, status = "derived", note = "Fits inside 148 x 84 mm ABS plate with bottom clearance for RJ45 plug & connector pigtails" }
+width = { value = 54.0, status = "derived" }
+thickness = { value = 1.6, status = "verified" }
+
+[components.carrier_interface_pcb.mounting_holes]
+holes = "4x 3.2 mm (M3) corner holes on 104.0 x 46.0 mm pattern"
+
+[components.carrier_interface_pcb.environmental]
+temp_min_c = -40.0
+temp_max_c = 85.0
+
+# ------------------------------------------------------------------------------
+
+[components.i2c_terminator_ltc4311]
+category = "signal_conditioning"
+part_class = "purchased"
+role = "Active I2C bus rise-time accelerator/terminator for reliable outdoor shielded cable communication to radiation shield"
+manufacturer = "Adafruit Industries (IC: Analog Devices LTC4311)"
+model = "Adafruit LTC4311 I2C Extender / Active Terminator - STEMMA QT / Qwiic"
+revision = "Current"
+mpn = "4756"
+quantity = 1
+approx_price_usd = 9.95
+purchase_links = [
+  "https://www.adafruit.com/product/4756",
+  "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4756/13163751",
+]
+documentation_urls = [
+  "https://learn.adafruit.com/adafruit-ltc4311-i2c-extender-active-terminator",
+  "https://www.analog.com/media/en/technical-documentation/data-sheets/4311fa.pdf",
+]
+material = "FR-4 PCB with LTC4311ISC6 (industrial temp -40 to +85C)"
+geometry_source = "Adafruit CAD Parts GitHub repo (https://github.com/adafruit/Adafruit_CAD_Parts)"
+verification_status = "verified"
+
+[components.i2c_terminator_ltc4311.dimensions_mm]
+length = { value = 25.5, status = "verified" }
+width = { value = 17.7, status = "verified" }
+height = { value = 4.6, status = "verified" }
+
+[components.i2c_terminator_ltc4311.electrical]
+voltage_v = "1.6 to 5.5 V (operated at 3.3 V)"
+quiescent_current_ma = 0.3
+max_bus_capacitance_pf = 4000
+
+[components.i2c_terminator_ltc4311.environmental]
+temp_min_c = -40.0
+temp_max_c = 85.0
+
+# ------------------------------------------------------------------------------
+
+[components.surge_protector_eth_sp_g2]
+category = "electrical_protection"
+part_class = "purchased"
+role = "Outdoor PoE-compatible Ethernet ESD & surge protector mounted externally on mast or building entry point"
+manufacturer = "Ubiquiti Inc."
+model = "Ethernet Surge Protector Gen 2"
+revision = "Gen 2"
+mpn = "ETH-SP-G2"
+quantity = 1
+approx_price_usd = 12.50
+purchase_links = [
+  "https://store.ui.com/us/en/products/ethernet-surge-protector",
+  "https://www.bhphotovideo.com/c/product/1401781-REG/ubiquiti_networks_eth_sp_g2_ethernet_surge_protector_gen.html",
+]
+documentation_urls = [
+  "https://dl.ubnt.com/datasheets/ETH-SP-G2/ETH-SP-G2_DS.pdf",
+]
+material = "UV-stabilized white polycarbonate housing, shielded RJ45 jacks, GDT/TVS surge arrestor, M5 grounding boss"
+geometry_source = "Reconstructed from Ubiquiti datasheet exterior dimensions"
+verification_status = "requires_physical_inspection"
+
+[components.surge_protector_eth_sp_g2.dimensions_mm]
+length = { value = 91.0, status = "verified", source = "Ubiquiti ETH-SP-G2 datasheet" }
+width = { value = 61.0, status = "verified", source = "Ubiquiti ETH-SP-G2 datasheet" }
+depth = { value = 32.5, status = "verified", source = "Ubiquiti ETH-SP-G2 datasheet" }
+mass_g = { value = 80.0, status = "verified" }
+
+[components.surge_protector_eth_sp_g2.mounting_holes]
+mounting_method = "Integrated wall/pole mounting slot + M5 grounding screw boss (requires <=16 AWG copper ground bond <=40 cm to building ground/mast ground)"
+
+[components.surge_protector_eth_sp_g2.electrical]
+poe_support = "IEEE 802.3af/at + Passive PoE"
+data_rate = "10/100/1000 Mbps (2.5 GbE on latest revision)"
+grounding_mandatory = true
+
+[components.surge_protector_eth_sp_g2.environmental]
+temp_min_c = -30.0
+temp_max_c = 65.0
+ingress_rating = "IPX5 (mount vertically with RJ45 ports facing DOWN)"
+
+# ==============================================================================
+# 3. WEATHER SENSORS & RADIATION SHIELD
+# ==============================================================================
+
+[components.sensor_bme280_baseline]
+category = "sensor_atmospheric"
+part_class = "purchased"
+role = "Preliminary baseline atmospheric Temperature, Humidity & Barometric Pressure sensor (mounted inside passive radiation shield; see DEC-01 regarding SHT45+BMP390 upgrade)"
+manufacturer = "Adafruit Industries (IC: Bosch Sensortec BME280)"
+model = "Adafruit BME280 I2C/SPI Temperature Humidity Pressure Sensor - STEMMA QT"
+revision = "STEMMA QT (Nov 2020+)"
+mpn = "2652"
+quantity = 1
+approx_price_usd = 14.95
+purchase_links = [
+  "https://www.adafruit.com/product/2652",
+  "https://www.digikey.com/en/products/detail/adafruit-industries-llc/2652/5824056",
+]
+documentation_urls = [
+  "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB",
+  "https://github.com/adafruit/Adafruit_CAD_Parts",
+  "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+]
+material = "FR-4 PCB, Bosch BME280 metal-lid MEMS sensor"
+geometry_source = "Official EAGLE PCB & STEP model in Adafruit_CAD_Parts (PID 2652)"
+verification_status = "verified"
+
+[components.sensor_bme280_baseline.dimensions_mm]
+length = { value = 25.2, status = "verified", source = "Adafruit 2652 STEMMA QT spec" }
+width = { value = 18.0, status = "verified" }
+height = { value = 4.6, status = "verified" }
+mounting_hole_pitch = { value = 20.32, status = "verified", note = "2x M2.5 mounting holes (0.80 in pitch)" }
+
+[components.sensor_bme280_baseline.electrical]
+voltage_v = "3.0 to 5.0 V (operated at 3.3 V)"
+current_active_ua = 3.6
+interface = "I2C (default 0x77, alternate 0x76)"
+
+[components.sensor_bme280_baseline.environmental]
+temp_min_c = -40.0
+temp_max_c = 85.0
+rh_accuracy_pct = 3.0
+temp_accuracy_c = 1.0
+pressure_accuracy_hpa = 1.0
+outdoor_caveat = "Known to saturate/latch near 100% RH during prolonged fog/condensation; lacks integrated heater. Apply silicone conformal coating to PCB traces/solder joints ONLY — NEVER coat the BME280 sensor vent hole."
+
+# ------------------------------------------------------------------------------
+
+[components.sensor_sht45_recommended]
+category = "sensor_atmospheric_upgrade"
+part_class = "purchased"
+role = "RECOMMENDED upgrade for outdoor Temperature & Humidity (replaces BME280 T/H with +/-0.1C, +/-1% RH accuracy and on-chip condensation-clearing heater)"
+manufacturer = "Adafruit Industries (IC: Sensirion SHT45)"
+model = "Adafruit Sensirion SHT45 Precision Temperature & Humidity Sensor - STEMMA QT"
+revision = "Current"
+mpn = "5665"
+quantity = 1
+approx_price_usd = 12.50
+purchase_links = [
+  "https://www.adafruit.com/product/5665",
+  "https://www.digikey.com/en/products/detail/adafruit-industries-llc/5665/18096446",
+]
+documentation_urls = [
+  "https://learn.adafruit.com/adafruit-sht40-temperature-humidity-sensor",
+  "https://sensirion.com/media/documents/33FD6951/662A5A3A/HT_DS_Datasheet_SHT4x.pdf",
+]
+material = "FR-4 PCB, Sensirion SHT45 MEMS sensor (PTFE membrane filter variant SHT45-AD1F preferred if custom mounted)"
+geometry_source = "Official STEP model in Adafruit_CAD_Parts (identical 25.5 x 17.7 mm STEMMA QT form factor)"
+verification_status = "verified"
+
+[components.sensor_sht45_recommended.dimensions_mm]
+length = { value = 25.5, status = "verified" }
+width = { value = 17.7, status = "verified" }
+height = { value = 4.8, status = "verified" }
+mounting_hole_pitch = { value = 20.32, status = "verified" }
+
+[components.sensor_sht45_recommended.electrical]
+voltage_v = "3.3 V"
+current_avg_ma = 0.5
+heater_pulse_mw = 200.0  # Programmable 0.1s/1.0s pulse to clear condensation
+interface = "I2C (0x44)"
+
+[components.sensor_sht45_recommended.environmental]
+temp_min_c = -40.0
+temp_max_c = 125.0
+temp_accuracy_c = 0.1
+rh_accuracy_pct = 1.0
+
+# ------------------------------------------------------------------------------
+
+[components.sensor_bmp390_recommended]
+category = "sensor_atmospheric_upgrade"
+part_class = "purchased"
+role = "RECOMMENDED companion barometric pressure sensor when using SHT45 (daisy-chained on same I2C bus inside radiation shield or inside vented enclosure)"
+manufacturer = "Adafruit Industries (IC: Bosch BMP390)"
+model = "Adafruit BMP390 Precision Barometric Pressure and Altimeter - STEMMA QT"
+revision = "Current"
+mpn = "4816"
+quantity = 1
+approx_price_usd = 10.95
+purchase_links = [
+  "https://www.adafruit.com/product/4816",
+  "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4816/13536153",
+]
+documentation_urls = [
+  "https://learn.adafruit.com/adafruit-bmp388-bmp390-bmp3xx",
+]
+material = "FR-4 PCB, Bosch BMP390 MEMS pressure sensor"
+geometry_source = "Official STEP model in Adafruit_CAD_Parts (PID 4816)"
+verification_status = "verified"
+
+[components.sensor_bmp390_recommended.dimensions_mm]
+length = { value = 25.4, status = "verified" }
+width = { value = 17.8, status = "verified" }
+height = { value = 4.6, status = "verified" }
+mounting_hole_pitch = { value = 20.32, status = "verified" }
+
+[components.sensor_bmp390_recommended.electrical]
+voltage_v = "3.3 V"
+current_max_ma = 0.7
+interface = "I2C (0x77)"
+
+[components.sensor_bmp390_recommended.environmental]
+temp_min_c = -40.0
+temp_max_c = 85.0
+pressure_accuracy_hpa = 0.5
+
+# ------------------------------------------------------------------------------
+
+[components.sensor_rain_rg15]
+category = "sensor_rain"
+part_class = "purchased"
+role = "Solid-state optical rain gauge (liquid precipitation detection, intensity, and accumulation)"
+manufacturer = "Hydreon Corporation"
+model = "RG-15 Solid State Optical Rain Gauge"
+revision = "Current production (SW 1.000+)"
+mpn = "RG-15"
+quantity = 1
+approx_price_usd = 99.00
+purchase_links = [
+  "https://rainsensors.com/products/rg-15/",
+  "https://www.mouser.com/ProductDetail/Hydreon/RG-15",
+  "https://www.seeedstudio.com/Hydreon-RG-15-Solid-State-Rain-Sensor-p-4945.html",
+]
+documentation_urls = [
+  "https://rainsensors.com/wp-content/uploads/sites/3/2021/03/rg-15_instructions_sw_1.000.pdf",
+]
+material = "UV-stabilized optical polycarbonate/acrylic lens & weatherproof polymer housing"
+geometry_source = "Reconstructed from Hydreon manual dimensions; verify exact lens radius & arm thickness physically"
+verification_status = "requires_physical_inspection"
+
+[components.sensor_rain_rg15.dimensions_mm]
+overall_length = { value = 121.0, status = "verified", source = "Hydreon RG-15 spec (4.8 in)" }
+overall_width = { value = 71.0, status = "verified", source = "2.8 in" }
+overall_height = { value = 56.0, status = "verified", source = "2.2 in" }
+lens_diameter = { value = 65.0, status = "estimated", note = "Described as tennis-ball sized (~65 mm); verify physically" }
+mounting_arm_slot_width = { value = 19.05, status = "verified", source = "Fits 0.75 in wide strap/bracket" }
+mounting_hole_dia = { value = 6.35, status = "verified", source = "2x 0.25 in holes" }
+mounting_hole_pitch = { value = 19.05, status = "verified", source = "0.75 in center-to-center" }
+mass_g = { value = 122.0, status = "verified" }
+
+[components.sensor_rain_rg15.connectors]
+j1_terminal = "3-position screw terminal: V+ (5-35 VDC), GND, OUT (NPN open-collector tipping bucket emulation)"
+j2_header = "8-pin Molex KK 254 internal header (mating housing DigiKey WM2004-ND, crimp WM4591-ND): Pin1=GND, Pin2=V+(5-15V), Pin3=OUT, Pin4=TX(3.3V), Pin5=RX(3.3V), Pin6=TB_IN, Pin7=MCLR, Pin8=3.3V_IN(avoid)"
+cable_entry = "Integrated moisture-proof gland on underside of housing"
+
+[components.sensor_rain_rg15.electrical]
+voltage_v = "5.0 to 15.0 VDC (powered from ESP32-POE-ISO isolated +5V rail via 100 mA PTC fuse)"
+current_idle_ma = 0.11
+current_raining_ma = 4.0
+interface = "3.3V TTL UART (default 9600 bps, 8N1) on J2 Pins 4 & 5; native 3.3V compatible with ESP32"
+
+[components.sensor_rain_rg15.environmental]
+temp_min_c = -40.0
+temp_max_c = 60.0
+freezing_limitation = "Does not accurately measure solid/frozen precipitation (snow, sleet, freezing rain); unheated by design to remain within IEEE 802.3af PoE budget"
+
+# ------------------------------------------------------------------------------
+
+[components.sensor_wind_davis_6410]
+category = "sensor_wind"
+part_class = "purchased"
+role = "Heavy-duty combined wind speed (cup anemometer) and wind direction (vane) sensor assembly"
+manufacturer = "Davis Instruments"
+model = "Anemometer for Vantage Pro2 (Wind Speed & Direction)"
+revision = "Current production (6410)"
+mpn = "6410"
+quantity = 1
+approx_price_usd = 215.00
+purchase_links = [
+  "https://www.davisinstruments.com/products/anemometer-for-vantage-pro2",
+  "https://www.scaledinstruments.com/shop/davis-instruments/weather-station-accessories/anemometers-wind-sensors/davis-6410-anemometer/",
+]
+documentation_urls = [
+  "https://cdn.shopify.com/s/files/1/0515/5992/3873/files/07395-032_IM_06410.pdf",
+]
+material = "UV-resistant ABS housing, polycarbonate cups, black-anodized aluminum arm, sealed stainless-steel ball bearings"
+geometry_source = "Reconstructed from Davis 6410 installation manual & published envelope; verify cup arm/clamp details physically"
+verification_status = "requires_physical_inspection"
+
+[components.sensor_wind_davis_6410.dimensions_mm]
+overall_length = { value = 381.0, status = "verified", source = "Davis 6410 spec (15.0 in)" }
+overall_width = { value = 38.0, status = "verified", source = "Arm/body nominal width (1.5 in); cup sweep diameter ~165 mm — measure physically" }
+overall_height = { value = 457.0, status = "verified", source = "Davis 6410 spec (18.0 in)" }
+cup_rotor_sweep_dia = { value = 165.0, status = "requires_physical_inspection", note = "Confirm swept radius for mast/enclosure clearance validation" }
+mast_od_min = { value = 31.75, status = "verified", source = "1.25 in OD" }
+mast_od_max = { value = 48.26, status = "verified", source = "1.90 in OD" }
+
+[components.sensor_wind_davis_6410.connectors]
+factory_cable = "12 m (40 ft) 4-conductor 26 AWG black UV cable with RJ11 plug; trim to ~1.2 m and terminate directly into Weipu SP1310/P4 waterproof plug"
+wire_colors = "Red = GND (common), Black = Wind Speed Reed Switch, Green = Wind Direction Potentiometer Wiper, Yellow = Potentiometer +3.3V Reference"
+
+[components.sensor_wind_davis_6410.electrical]
+voltage_v = "3.3 V excitation (passive sensors)"
+speed_sensor = "Magnetic reed switch: V_mph = P * (2.25 / T_sec), 1 Hz = 2.25 mph (1.006 m/s)"
+direction_sensor = "20 kOhm linear potentiometer (0-360 deg, ~4 deg dead-band at North)"
+current_draw_ma = 0.5  # 0.165 mA pot + 0.33 mA reed pull-up
+conditioning_required = "Hardware RC debounce (10k + 100nF) on speed line; 1k series current-limit + 100nF LPF on wiper; ESD TVS on all lines"
+
+[components.sensor_wind_davis_6410.environmental]
+temp_min_c = -40.0
+temp_max_c = 65.0
+wind_speed_max_mph = 200.0
+justification = "Selected over hobbyist SparkFun SEN-15901 due to sealed stainless bearings, UV-ABS/anodized aluminum durability, and 200 mph rating for multi-year Pennsylvania winters"
+
+# ------------------------------------------------------------------------------
+
+[components.radiation_shield_davis_7714]
+category = "radiation_shield"
+part_class = "purchased"
+role = "White multi-plate passive louvered solar radiation shield housing atmospheric temperature/humidity sensor"
+manufacturer = "Davis Instruments"
+model = "Passive Radiation Shield"
+revision = "Current production"
+mpn = "7714"
+quantity = 1
+approx_price_usd = 135.00
+purchase_links = [
+  "https://www.davisinstruments.com/products/radiation-shield",
+  "https://www.scaledinstruments.com/shop/davis-instruments/weather-station-accessories/davis-7714-passive-radiation-shield/",
+]
+documentation_urls = [
+  "https://cdn.shopify.com/s/files/1/0515/5992/3873/files/07395-040_IM_07714.pdf",
+]
+material = "White UV-stabilized thermoplastic plates, stainless steel mounting hardware, aluminum/steel mast bracket"
+geometry_source = "Reconstructed from Davis 7714 manual dimensions; verify plate count, outer diameter, and sensor chamber bracket physically"
+verification_status = "requires_physical_inspection"
+
+[components.radiation_shield_davis_7714.dimensions_mm]
+outer_diameter = { value = 203.0, status = "estimated", note = "Approx 8.0 in outer plate diameter; confirm physically" }
+overall_height = { value = 330.0, status = "estimated", note = "Approx 12-14 in including mounting bracket; confirm physically" }
+inner_chamber_height = { value = 107.9, status = "verified", source = "4.25 in" }
+inner_chamber_dia = { value = 63.5, status = "verified", source = "2.50 in" }
+mast_od_min = { value = 25.4, status = "verified", source = "1.00 in OD" }
+mast_od_max = { value = 31.75, status = "verified", source = "1.25 in OD with included U-bolts" }
+
+[components.radiation_shield_davis_7714.environmental]
+temp_min_c = -40.0
+temp_max_c = 70.0
+budget_alternative = "Ambient Weather SRS100LX (~$50, 188 x 234 x 277 mm, fits 1.0-1.5 in OD masts)"
+
+# ==============================================================================
+# 4. MOUNTING MAST & STRUCTURAL HARDWARE
+# ==============================================================================
+
+[components.mast_jpipe]
+category = "mounting_mast"
+part_class = "purchased"
+role = "White powder-coated aluminum J-pipe wall-mounting mast supporting enclosure, radiation shield, rain gauge, and wind sensor"
+manufacturer = "Proxicast (Aluminum J-Max) or Ambient Weather (1.25 in OD WeatherMount)"
+model = "1.25 in OD White Powder-Coated Aluminum J-Pipe (Baseline compatibility target; see DEC-03 for Proxicast ANT-800-JP2 1.50 in OD aluminum alternative)"
+revision = "Pending DEC-03 confirmation"
+mpn = "AMBIENT-WEATHERMOUNT (1.25 in OD) OR PROXICAST-ANT-800-JP2-XL (1.50 in OD 5052 Aluminum, 36 in, powder-coated white)"
+quantity = 1
+approx_price_usd = 59.95
+purchase_links = [
+  "https://www.proxicast.com/shopping/proxicast-pro-grade-36-inch-extra-long-j-max-universal-heavy-duty-aluminum-j-pole-mast-for-wall-or-roof-mounting-antennas.html",
+  "https://ambientweather.com/amweat.html",
+]
+documentation_urls = [
+  "https://www.proxicast.com/shopping/proxicast-pro-grade-36-inch-extra-long-j-max-universal-heavy-duty-aluminum-j-pole-mast-for-wall-or-roof-mounting-antennas.html",
+]
+material = "5052/6061 Aluminum alloy with exterior white UV-resistant powder coat (prevents rust staining on residential siding)"
+geometry_source = "Parametric CAD model in cad/components/j_pipe_mast.py"
+verification_status = "requires_physical_inspection"
+
+[components.mast_jpipe.dimensions_mm]
+tube_od = { value = 31.75, status = "derived", note = "1.25 in OD chosen as exact compatibility intersection for Davis 7714 (1.0-1.25 in) and Davis 6410 (1.25-1.90 in); parametric so 38.1 mm (1.50 in) is a single parameter swap" }
+tube_wall = { value = 2.0, status = "estimated" }
+wall_standoff_horizontal = { value = 290.0, status = "estimated", note = "~11.5 in standoff to clear residential siding trim/eaves" }
+vertical_mast_height = { value = 915.0, status = "estimated", note = "~36 in vertical section to space enclosure, radiation shield, rain gauge, and wind sensor" }
+base_plate_width = { value = 120.0, status = "estimated" }
+base_plate_height = { value = 178.0, status = "estimated" }
+
+[components.mast_jpipe.environmental]
+temp_min_c = -40.0
+temp_max_c = 85.0
+galvanic_note = "Use 316 stainless steel U-bolts with nylon/EPDM isolation sleeves or anti-seize where stainless contacts aluminum in wet outdoor climates"
+
+# ------------------------------------------------------------------------------
+
+[components.enclosure_mast_bracket]
+category = "fabricated_part"
+part_class = "fabricated"
+role = "CNC/drilled 6061-T6 aluminum rear saddle plate attaching Pelican 1050 to the J-pipe mast via 2x stainless U-bolts"
+manufacturer = "Custom fabricated (SendCutSend laser-cut 3.175 mm / 1/8 in 6061-T6 aluminum, optional white/clear anodize)"
+model = "Sentinel-WX-MastPlate Rev 1.0"
+revision = "1.0-draft"
+mpn = "CUSTOM-SENTINEL-MASTPLATE-R1"
+quantity = 1
+approx_price_usd = 18.00
+purchase_links = [
+  "https://sendcutsend.com/",
+]
+documentation_urls = [
+  "drawings/enclosure_mast_bracket.pdf",
+]
+material = "6061-T6 Aluminum, 3.175 mm (0.125 in) thick"
+geometry_source = "Parametric CAD part in cad/parts/enclosure_mast_bracket.py"
+verification_status = "derived"
+
+[components.enclosure_mast_bracket.dimensions_mm]
+height = { value = 160.0, status = "derived" }
+width = { value = 100.0, status = "derived" }
+thickness = { value = 3.175, status = "verified" }
+
+# ------------------------------------------------------------------------------
+
+[components.rain_gauge_mast_bracket]
+category = "fabricated_part"
+part_class = "fabricated"
+role = "Compact aluminum standoff arm mounting Hydreon RG-15 to mast with 19.05 mm (0.75 in) strap end and 2x 6.35 mm holes"
+manufacturer = "Custom fabricated (3.175 mm 6061-T6 aluminum bar/bracket + stainless U-bolt)"
+model = "Sentinel-WX-RG15-Arm Rev 1.0"
+revision = "1.0-draft"
+mpn = "CUSTOM-SENTINEL-RG15ARM-R1"
+quantity = 1
+approx_price_usd = 14.00
+purchase_links = [
+  "https://sendcutsend.com/",
+]
+documentation_urls = [
+  "drawings/rain_gauge_bracket.pdf",
+]
+material = "6061-T6 Aluminum, 3.175 mm thick"
+geometry_source = "Parametric CAD part in cad/parts/rain_gauge_bracket.py"
+verification_status = "derived"
+
+[components.rain_gauge_mast_bracket.dimensions_mm]
+strap_width = { value = 19.0, status = "verified", source = "Matches RG-15 0.75 in arm slot" }
+mounting_hole_dia = { value = 6.5, status = "derived", note = "Clearance for 1/4-20 or M6 stainless bolts matching RG-15 6.35 mm holes" }
+mounting_hole_pitch = { value = 19.05, status = "verified", source = "RG-15 0.75 in center-to-center" }
+horizontal_offset = { value = 120.0, status = "derived", note = "Keeps optical lens unobstructed by mast or wind sensor drip path" }
+
+# ------------------------------------------------------------------------------
+
+[components.shield_sensor_mount]
+category = "fabricated_part"
+part_class = "fabricated"
+role = "3D-printed UV-resistant white ASA/PETG vertical sensor bracket suspending SHT45 + BMP390 inside Davis 7714 radiation shield chamber"
+manufacturer = "Custom 3D-printed (ASA or PETG, 100% infill / 4 perimeters) from exports/fab_shield_sensor_mount.stl"
+model = "Sentinel-WX-ShieldMount Rev 1.0 (FAB-05)"
+revision = "1.0"
+mpn = "CUSTOM-SENTINEL-SHIELDMOUNT-R1"
+quantity = 1
+approx_price_usd = 4.00
+purchase_links = [
+  "exports/fab_shield_sensor_mount.stl",
+]
+documentation_urls = [
+  "drawings/03_fabricated_parts_drawings.pdf",
+]
+material = "UV-resistant White ASA (preferred) or White PETG"
+geometry_source = "Parametric CAD part in cad/parts/shield_sensor_mount.py"
+verification_status = "derived"
+
+[components.shield_sensor_mount.dimensions_mm]
+base_collar_od = { value = 48.0, status = "derived", note = "Fits inside Ø63.5 mm Davis 7714 inner chamber" }
+spine_width = { value = 34.0, status = "derived" }
+spine_height = { value = 76.0, status = "derived" }
+mounting_hole_pitch = { value = 20.32, status = "verified", source = "Matches Adafruit STEMMA QT SHT45 & BMP390 0.80 in pitch" }
+
+# ==============================================================================
+# 5. CABLE GLANDS, DETACHABLE CONNECTORS & OUTDOOR CABLING
+# ==============================================================================
+
+[components.gland_ethernet_m16]
+category = "cable_gland"
+part_class = "purchased"
+role = "UV-resistant waterproof cable gland for outdoor shielded Cat6 PoE cable entering bottom of Pelican 1050"
+manufacturer = "LAPP Group"
+model = "SKINTOP ST-M 16x1.5 Black (RAL 9005) + SKINTOP GMP-GL-M 16x1.5 Black Locknut"
+revision = "Current"
+mpn = "53111210 (Gland) + 53119110 (Black PA Locknut)"
+quantity = 1
+approx_price_usd = 2.50
+purchase_links = [
+  "https://www.digikey.com/en/products/detail/lapp/53111210/14111457",
+  "https://www.mouser.com/ProductDetail/LAPP/53111210",
+]
+documentation_urls = [
+  "https://www.lapp.com/en/us/p/53111210",
+]
+material = "UV-resistant Polyamide PA66 (Black RAL 9005), CR/EPDM sealing ring"
+geometry_source = "Manufacturer STEP available from LAPP / DigiKey"
+verification_status = "verified"
+
+[components.gland_ethernet_m16.dimensions_mm]
+thread = { value = "M16 x 1.5", status = "verified" }
+panel_cutout_dia = { value = 16.3, status = "derived" }
+clamping_cable_od_min = { value = 4.0, status = "verified" }
+clamping_cable_od_max = { value = 10.0, status = "verified", note = "Comfortably seals 7.3-7.8 mm outdoor shielded Cat6" }
+wrench_flat_sw = { value = 19.0, status = "verified" }
+locknut_across_corners = { value = 22.0, status = "derived" }
+thread_length = { value = 8.0, status = "verified", note = "Adequate for 2.8 mm PC wall + 5 mm locknut ONLY when rubber liner is relieved" }
+overall_length = { value = 34.0, status = "verified" }
+
+[components.gland_ethernet_m16.environmental]
+temp_min_c = -40.0  # Static installation rating (-40C to +100C for SKINTOP ST-M)
+temp_max_c = 100.0
+ingress_rating = "IP68 (5 bar, 30 min) / IP69"
+
+# ------------------------------------------------------------------------------
+
+[components.connector_sensor_weipu_sp13]
+category = "connector"
+part_class = "purchased"
+role = "Weatherproof detachable 4-pin circular connectors for independent replacement of Wind, Rain, and Atmospheric sensor modules"
+manufacturer = "Weipu Electrical Appliance Co."
+model = "SP13 Series 4-Pin IP68 Panel Receptacle (Female Socket, Rear Nut) + Cable Plug (Male Pin, Type I 4.0-6.5 mm)"
+revision = "Current"
+mpn = "SP1312/S4 (Panel Socket w/ cap) + SP1310/P4I (Cable Plug)"
+quantity = 3
+approx_price_usd = 7.50  # Per mated pair (3x = ~$22.50 total)
+purchase_links = [
+  "https://www.digikey.com/en/products/filter/circular-connectors/436?s=N4IgTCBcDaIBxwGyoLYFsAOAXA5gUwCMAnEAJwgF0BfIA",
+  "https://www.tme.eu/us/details/sp1312_s4/weipu-connectors/weipu/",
+]
+documentation_urls = [
+  "https://www.weipuconnector.com/products/sp13/",
+]
+material = "Nylon66 UL94 V-0 shell (black/blue collar), PPS insert, gold-plated brass contacts, silicone sealing gasket"
+geometry_source = "Reconstructed from Weipu SP13 catalog dimensional drawing"
+verification_status = "verified"
+
+[components.connector_sensor_weipu_sp13.dimensions_mm]
+thread = { value = "M13 x 1.0", status = "verified" }
+panel_cutout_dia = { value = 13.2, status = "derived", note = "13.0 mm nominal thread; add anti-rotation D-flat or keyway if required" }
+flange_od = { value = 19.5, status = "verified" }
+max_panel_thickness = { value = 3.5, status = "verified", note = "CRITICAL: Fits 2.8 mm Pelican PC wall ONLY when internal 2.5 mm rubber liner is relieved around nut" }
+receptacle_body_length = { value = 23.0, status = "verified" }
+plug_length = { value = 49.0, status = "verified" }
+cable_od_min = { value = 4.0, status = "verified" }
+cable_od_max = { value = 6.5, status = "verified" }
+
+[components.connector_sensor_weipu_sp13.electrical]
+pins = 4
+rated_current_a = 5.0
+rated_voltage_v = 200.0
+wire_gauge_max = "18 AWG (0.75 mm2)"
+termination = "Solder cup (use adhesive-lined heatshrink over solder cups inside enclosure & plug)"
+
+[components.connector_sensor_weipu_sp13.environmental]
+temp_min_c = -40.0
+temp_max_c = 85.0
+ingress_rating = "IP68 (mated or capped)"
+
+# ------------------------------------------------------------------------------
+
+[components.cable_ethernet_cat6_outdoor]
+category = "cabling"
+part_class = "purchased"
+role = "Single outdoor shielded PoE Ethernet cable from indoor PoE switch -> ETH-SP-G2 -> Pelican 1050 ESP32-POE-ISO"
+manufacturer = "trueCABLE"
+model = "Cat6 Outdoor Shielded (F/UTP) CMX Direct Burial / OSP, 23 AWG Solid Bare Copper, UV LLDPE Black Jacket"
+revision = "Current"
+mpn = "6ES-OSP-BLK (or pre-cut length + shielded RJ45 field plugs)"
+quantity = 1
+approx_price_usd = 25.00  # ~25-50 ft cut length + 4x shielded RJ45 connectors
+purchase_links = [
+  "https://www.truecable.com/products/cat6-outdoor-shielded-ethernet-cable-unshielded",
+]
+documentation_urls = [
+  "https://www.truecable.com/products/cat6-direct-burial-ethernet-cable-shielded",
+]
+material = "23 AWG solid bare copper, aluminum foil shield + drain wire, UV-resistant black LLDPE outer jacket"
+geometry_source = "Swept spline along routed path in cad/assemblies/ with enforced min bend radius"
+verification_status = "verified"
+
+[components.cable_ethernet_cat6_outdoor.dimensions_mm]
+outer_diameter = { value = 7.5, status = "verified", source = "7.3-7.8 mm trueCABLE OSP/DB spec" }
+min_bend_radius = { value = 55.0, status = "verified", source = "trueCABLE spec 5.5 cm (2.25 in) static/install; ~30 mm minimum 4x OD" }
+
+[components.cable_ethernet_cat6_outdoor.electrical]
+conductor_awg = 23
+poe_rating = "IEEE 802.3af/at/bt (pure bare copper; NEVER use CCA)"
+shielding = "F/UTP with 26 AWG tinned copper drain wire bonded at ETH-SP-G2 / switch end"
+
+[components.cable_ethernet_cat6_outdoor.environmental]
+temp_min_c = -40.0
+temp_max_c = 75.0
+uv_resistant = true
+
+# ------------------------------------------------------------------------------
+
+[components.cable_sensor_outdoor_22_4]
+category = "cabling"
+part_class = "purchased"
+role = "UV-resistant outdoor shielded 4-conductor cable for Rain Gauge (RG-15) and Radiation Shield (I2C atmospheric sensor)"
+manufacturer = "Alpha Wire (Xtra-Guard 4) or LAPP (OLFLEX / UNITRONIC PUR Outdoor)"
+model = "22 AWG 4-Conductor Foil-Shielded UV-Resistant Outdoor Control Cable (Black TPE/PUR Jacket)"
+revision = "Current"
+mpn = "45224 (Alpha Wire Xtra-Guard 4, 22 AWG 4C Shielded TPE, -50C to +125C, UV-resistant)"
+quantity = 1
+approx_price_usd = 18.00  # ~3 meters total (1 m shield + 1 m RG-15 + spare)
+purchase_links = [
+  "https://www.digikey.com/en/products/detail/alpha-wire/45224-BK005/3714665",
+  "https://www.mouser.com/ProductDetail/Alpha-Wire/45224-BK005",
+]
+documentation_urls = [
+  "https://www.alphawire.com/Products/Cable/Xtra-Guard-High-Performance-Electronic-Cable/Xtra-Guard-4",
+]
+material = "22 AWG stranded tinned copper, aluminum/polyester foil shield + drain wire, black UV-resistant TPE jacket"
+geometry_source = "Swept spline in cad/assemblies/"
+verification_status = "verified"
+
+[components.cable_sensor_outdoor_22_4.dimensions_mm]
+outer_diameter = { value = 5.6, status = "verified", note = "Fits squarely within Weipu SP1310/P4 Type I 4.0-6.5 mm gland range" }
+min_bend_radius = { value = 45.0, status = "derived", note = "8x OD conservative static outdoor bend radius" }
+
+[components.cable_sensor_outdoor_22_4.environmental]
+temp_min_c = -50.0
+temp_max_c = 125.0
+uv_resistant = true
+
+# ==============================================================================
+# 6. FASTENERS, STANDOFFS & SEALING HARDWARE
+# ==============================================================================
+
+[components.fasteners_kit]
+category = "hardware"
+part_class = "purchased"
+role = "All 316/18-8 stainless steel fasteners, EPDM sealing washers, nylon-insert locknuts, M3 PCB standoffs, mast U-bolts, and wall lag bolts"
+manufacturer = "McMaster-Carr (industrial standard metric/imperial stainless hardware)"
+model = "Stainless Steel Weatherproof Fastener Assortment"
+revision = "Rev 1.0"
+mpn = "VARIOUS-MCMASTER-316SS"
+quantity = 1
+approx_price_usd = 48.00
+purchase_links = [
+  "https://www.mcmaster.com/",
+]
+documentation_urls = [
+  "https://www.mcmaster.com/",
+]
+material = "316 Stainless Steel (exterior/mast/wall hardware) and 18-8 (304) Stainless Steel (interior PCB hardware); EPDM rubber bonded sealing washers"
+geometry_source = "Standard ISO/DIN parametric fastener generators in cad/components/fasteners.py"
+verification_status = "verified"
+
+[components.fasteners_kit.items]
+mast_ubolts_enclosure = { qty = 2, spec = "316 SS U-bolt for 1-1/4 in (31.75 mm) OD tube, 1/4-20 or M6 thread, w/ nylon-insert locknuts & washers", example_mpn = "McMaster 3042T25" }
+mast_ubolt_rain_gauge = { qty = 1, spec = "316 SS U-bolt for 1-1/4 in (31.75 mm) OD tube, M6 thread", example_mpn = "McMaster 3042T25" }
+enclosure_rear_bolts = { qty = 4, spec = "M5 x 16 mm 316 SS button-head screws + M5 bonded EPDM/316SS sealing washers + M5 locknuts (Option A)", example_mpn = "McMaster 94709A315 (sealing washers)" }
+internal_plate_standoffs = { qty = 4, spec = "M5 (or M4) x 10 mm female-female stainless hex standoffs", example_mpn = "McMaster 93655A231" }
+carrier_pcb_standoffs = { qty = 4, spec = "M3 x 8 mm male-female 18-8 SS hex standoffs + M3 x 6 mm pan-head screws", example_mpn = "McMaster 93655A112" }
+sensor_shield_standoffs = { qty = 2, spec = "M2.5 x 10 mm nylon/SS standoffs + screws for BME280/SHT45 mount inside radiation shield", example_mpn = "McMaster 91075A105" }
+rg15_mount_bolts = { qty = 2, spec = "M6 x 20 mm 316 SS hex bolts + locknuts + washers for RG-15 mounting arm" }
+wall_lag_screws = { qty = 4, spec = "5/16 in x 3 in 316 SS lag screws + EPDM washers + exterior silicone caulk (wood framing; substitute 3/8 in SS sleeve anchors for masonry)" }
+uv_cable_ties = { qty = 20, spec = "UV-stabilized black Nylon 6/6 weather-resistant cable ties (Panduit PLT2S-M0)" }
+anti_seize = { qty = 1, spec = "Nickel/marine anti-seize on all stainless-to-stainless and stainless-to-aluminum threads to prevent galling & galvanic corrosion" }

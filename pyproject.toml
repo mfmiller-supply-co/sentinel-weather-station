@@ -1,0 +1,24 @@
+[project]
+name = "sentinel-weather-station"
+version = "0.1.0"
+description = "Dimensionally accurate, parametric mechanical and electrical engineering package for the Sentinel Modular PoE Weather Station"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "build123d>=0.8.0",
+    "ocp-vscode>=2.6.0",
+    "svgwrite>=1.4.3",
+    "reportlab>=4.2.0",
+    "matplotlib>=3.9.0",
+    "pillow>=10.4.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"

@@ -1,0 +1,83 @@
+# Sentinel Modular PoE Weather Station — System Specification
+# Units: millimeters (mm), grams (g), Celsius (degC), Volts (V), milliamps (mA), Watts (W)
+# Imperial equivalents are generated for installation documentation only.
+
+[project]
+name = "sentinel-weather-station"
+display_name = "Sentinel Modular PoE Weather Station"
+revision = "1.0.0"
+date = "2026-12-06"
+status = "phase2_active_design"
+target_platform = "Sentinel (self-hosted home automation platform, local Ethernet, future Rust firmware)"
+
+[units]
+internal_length = "mm"
+internal_mass = "g"
+internal_temperature = "degC"
+display_dual_units_in_docs = true
+
+[coordinate_system]
+# Right-handed Cartesian coordinate system for the master assembly
+origin = "Center of the wall-mount base plate mating surface against the building wall"
+x_axis = "Horizontal, left (-) to right (+) when facing the installed station from outdoors"
+y_axis = "Horizontal depth, wall surface (0) outward toward front of station (+)"
+z_axis = "Vertical, downward (-) to upward (+)"
+
+[environment]
+region = "Pennsylvania, USA (continental humid / four-season climate)"
+design_ambient_min_c = -25.0
+design_ambient_max_c = 42.0
+extreme_enclosure_internal_max_c = 65.0  # Direct summer solar load through transparent polycarbonate lid
+max_relative_humidity_pct = 100.0
+condensing_conditions = true
+freezing_precipitation = true
+uv_exposure = "continuous_direct_sunlight"
+design_wind_gust_mph = 85.0  # Design structural wind gust envelope for residential wall/mast mount
+design_wind_gust_ms = 38.0
+
+[design_principles]
+single_cable_poe = true
+poe_standard = "IEEE 802.3af (48V nominal, 37-57V input)"
+batteries_allowed = false
+wireless_required = false
+cloud_dependency = false
+preserve_pelican_original_seal = true
+claim_modified_ip_rating = false  # Do not claim IP67/IP68 for modified enclosure without formal ingress testing
+prefer_commercial_hardware = true
+modular_independent_replacement = true
+
+[verification_taxonomy]
+# Every dimension and specification in components.toml must carry one of these statuses:
+verified = "Directly confirmed from manufacturer datasheet, official CAD/STEP, or manufacturer KiCad/EAGLE files"
+derived = "Mathematically calculated from verified dimensions (e.g., clearance, stack-up, center spacing)"
+estimated = "Engineering estimate based on similar hardware or partial specs; MUST be replaced before final fabrication"
+requires_physical_inspection = "Not published by manufacturer; must be measured with calipers on received hardware per measurement_checklist.toml"
+
+[approved_design_decisions]
+# Confirmed by user ("go with recommendations") on 2026-12-06
+reference_image_received = false
+industrial_design_note = "Compact, modular vertical arrangement on a white aluminum J-pipe wall mast: Davis 6410 wind assembly at mast top, Hydreon RG-15 on lateral offset arm below wind rotor sweep, portrait clear-lid Pelican 1050 electronics hub with matte black ABS interior plate and visible Olimex ESP32-POE-ISO + Sentinel Carrier PCB mid-mast, white multi-plate Davis 7714 passive radiation shield below/offset clear of enclosure thermal plume, Ubiquiti ETH-SP-G2 surge protector mounted at lower mast base with neat UV-black drip-looped cabling."
+atmospheric_sensor = "sht45_bmp390_ltc4311"
+enclosure_retention = "sealed_rear_passthrough_m5_epdm"
+mast_od_mm = 31.75
+mast_finish = "white_powder_coated_aluminum"
+extra_hydrophobic_vent = false
+enclosure_model = "pelican_1050"
+decisions = [
+  { id = "DEC-01", status = "approved", selection = "Adafruit SHT45 (PID 5665) + BMP390 (PID 4816) + LTC4311 (PID 4756)", reason = "Eliminates BME280 outdoor >90% RH condensation saturation drift via SHT45 on-chip heater & PTFE option while preserving identical STEMMA QT mounting footprint" },
+  { id = "DEC-02", status = "approved", selection = "4x M5 316 SS rear pass-through bolts with bonded EPDM sealing washers clamping external aluminum mast saddle + internal mounting plate", reason = "Eliminates adhesive thermal-cycling risk (-25C to +65C), rigidly mounts Pelican 1050 to mast, and preserves factory top rubber lip gasket 100%" },
+  { id = "DEC-03", status = "approved", selection = "1.25 in (31.75 mm) OD white powder-coated aluminum J-pipe mast (parametric support for 1.50 in / 38.1 mm)", reason = "Exact native compatibility intersection for Davis 7714 (1.00-1.25 in) and Davis 6410 (1.25-1.90 in)" },
+  { id = "DEC-04", status = "approved", selection = "Rely on Pelican 1050 factory oleophobic ePTFE purge valve under latch", reason = "Avoids redundant penetration on compact 93.5 mm bottom wall while preserving continuous barometric pressure equalization" },
+  { id = "DEC-05", status = "approved", selection = "Pelican 1050 (1050-025-100) portrait orientation with Z-staggered bottom penetrations (1x M16 + 3x Weipu SP13)", reason = "Preserves compact industrial design while restoring wrench clearance across 93.5 mm interior width" },
+]
+
+[toolchain]
+python_manager = "uv"
+cad_kernel = "build123d (OpenCascade / OCP)"
+cad_inspector = "FreeCAD"
+dev_viewer = "OCP CAD Viewer"
+renderer = "Blender"
+eda = "KiCad"
+validator = "pytest"
+spec_format = "TOML"
+vcs = "git"
